@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppStore Pro — Fiche Application</title>
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-4">
+        <a href="index.html" class="inline-flex items-center gap-2.5 font-display text-base sm:text-xl font-bold tracking-tight">
+          <span class="inline-flex items-center justify-center overflow-hidden shrink-0 bg-[#01875F] shadow-xs w-8 h-8 rounded-lg">
+            <img src="assets/logo.jpg" alt="Logo AppStore Pro" class="w-full h-full object-cover scale-[1.82]" />
+          </span>
+          <span>AppStore Pro</span>
+        </a>
+        <a href="index.html" class="text-xs sm:text-sm font-medium text-[#01875F] dark:text-emerald-400 hover:underline">
+          ← Retour au catalogue
+        </a>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+      <section class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-zinc-200 dark:border-zinc-800">
+        <div class="flex items-center gap-5">
+          <span class="w-20 h-20 rounded-2xl overflow-hidden bg-[#01875F] flex items-center justify-center shadow-sm shrink-0">
+            <img src="assets/logo.jpg" alt="Icône application" class="w-full h-full object-cover scale-[1.82]" />
+          </span>
+          <div class="space-y-1">
+            <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Modèle de fiche application</h1>
+            <p class="text-sm font-semibold text-[#01875F] dark:text-emerald-400">Nom de l’éditeur</p>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">APK Android vérifié · Android 10+</p>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="px-7 py-3.5 rounded-xl bg-[#01875F] hover:bg-[#016d4c] text-white text-sm font-semibold cursor-pointer"
+        >
+          Installer l’APK
+        </button>
+      </section>
+
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-7 space-y-3">
+          <h2 class="text-lg font-bold">À propos de cette application</h2>
+          <p class="text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+            Présentation complète, captures d’écran, notes utilisateurs et espace de commentaires s’affichent ici pour chaque application publiée depuis l’espace administrateur.
+          </p>
+        </div>
+        <div class="lg:col-span-5 bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-6 space-y-3 text-sm">
+          <h2 class="text-base font-bold">Informations APK</h2>
+          <div class="flex justify-between"><span class="text-zinc-500">Catégorie</span><span>Utilitaires</span></div>
+          <div class="flex justify-between"><span class="text-zinc-500">Version</span><span class="font-mono">v1.0.0</span></div>
+          <div class="flex justify-between"><span class="text-zinc-500">Compatibilité</span><span>Android 10+</span></div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      if (localStorage.getItem('appstore_pro_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+    </script>
+  </body>
+</html>

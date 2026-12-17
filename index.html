@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AppStore Pro — Catalogue d'Applications Mobiles &amp; APK</title>
+    <meta
+      name="description"
+      content="Téléchargez des applications mobiles et jeux Android vérifiés sur AppStore Pro. Classement par catégorie, notes des utilisateurs, commentaires et gestion APK."
+    />
+    <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = { darkMode: 'class' };
+    </script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-[#01875F] selection:text-white min-h-screen flex flex-col">
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-zinc-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-6">
+        <a
+          href="index.html"
+          class="inline-flex items-center gap-2 sm:gap-2.5 font-display text-sm sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 whitespace-nowrap shrink-0"
+        >
+          <span class="inline-flex items-center justify-center overflow-hidden shrink-0 bg-[#01875F] shadow-xs w-7 h-7 sm:w-8 sm:h-8 rounded-lg">
+            <img src="assets/logo.jpg" alt="Logo AppStore Pro" class="w-full h-full object-cover scale-[1.82]" />
+          </span>
+          <span>AppStore Pro</span>
+        </a>
+
+        <nav aria-label="Navigation principale" class="hidden md:flex items-center gap-7 text-sm font-medium">
+          <a href="index.html" class="py-1.5 border-b-2 border-[#01875F] dark:border-emerald-400 text-[#01875F] dark:text-emerald-400 font-semibold whitespace-nowrap">Accueil</a>
+          <a href="index.html?vue=jeux" class="py-1.5 border-b-2 border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 whitespace-nowrap">Jeux</a>
+          <a href="index.html?vue=applications" class="py-1.5 border-b-2 border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 whitespace-nowrap">Applications</a>
+          <a href="classements.html" class="py-1.5 border-b-2 border-transparent text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 whitespace-nowrap">Classements</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Basculer le thème"
+            title="Basculer le thème"
+            class="inline-flex items-center gap-1.5 p-1.5 sm:px-2.5 sm:py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors cursor-pointer"
+          >
+            <svg id="theme-svg" class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+            <span id="theme-icon" class="hidden sm:inline text-xs font-semibold">Mode sombre</span>
+          </button>
+          <button
+            type="button"
+            onclick="openAuthModal('register')"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-zinc-800 dark:text-zinc-100 text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer"
+          >
+            <span class="sm:hidden">S'inscrire</span>
+            <span class="hidden sm:inline">Créer un compte</span>
+          </button>
+          <button
+            type="button"
+            onclick="openAuthModal('login')"
+            class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg bg-[#01875F] hover:bg-[#016d4c] text-white text-[11px] sm:text-xs font-semibold whitespace-nowrap cursor-pointer"
+          >
+            <span class="sm:hidden">Connexion</span>
+            <span class="hidden sm:inline">Se connecter</span>
+          </button>
+        </div>
+      </div>
+
+      <nav aria-label="Navigation mobile" class="md:hidden border-t border-zinc-100 dark:border-zinc-900 px-3 py-1.5 flex items-center justify-around gap-1 overflow-x-auto">
+        <a href="index.html" class="px-3 py-1 rounded-md text-xs font-medium bg-[#01875F] text-white whitespace-nowrap">Accueil</a>
+        <a href="index.html?vue=jeux" class="px-3 py-1 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-400 whitespace-nowrap">Jeux</a>
+        <a href="index.html?vue=applications" class="px-3 py-1 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-400 whitespace-nowrap">Applications</a>
+        <a href="classements.html" class="px-3 py-1 rounded-md text-xs font-medium text-zinc-600 dark:text-zinc-400 whitespace-nowrap">Classements</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-10">
+      <section class="space-y-4" aria-label="Recherche et filtres">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="relative flex-1 max-w-2xl">
+            <input
+              type="search"
+              placeholder="Rechercher applis, jeux ou éditeurs..."
+              aria-label="Rechercher dans AppStore Pro"
+              class="w-full pl-5 pr-4 py-3 rounded-full border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-500 focus:outline-none focus:ring-2 focus:ring-[#01875F]"
+            />
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <label for="sort-select" class="text-xs font-medium text-zinc-500 dark:text-zinc-400 whitespace-nowrap">Trier :</label>
+            <select
+              id="sort-select"
+              class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100"
+            >
+              <option value="top">Meilleurs classements</option>
+              <option value="rating">Mieux notées</option>
+              <option value="downloads">Plus téléchargées</option>
+              <option value="recent">Mises à jour récentes</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="category-tabs" class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Filtrer par catégorie">
+          <button type="button" data-cat="all" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#01875F]/15 text-[#01875F] dark:text-emerald-300 border border-[#01875F]/30 whitespace-nowrap cursor-pointer">Pour vous</button>
+          <button type="button" data-cat="Jeux" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Jeux</button>
+          <button type="button" data-cat="Productivité" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Productivité</button>
+          <button type="button" data-cat="Utilitaires" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Utilitaires</button>
+          <button type="button" data-cat="Musique & Audio" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Musique &amp; Audio</button>
+          <button type="button" data-cat="Sécurité" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Sécurité</button>
+          <button type="button" data-cat="Réseaux Sociaux" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Réseaux Sociaux</button>
+          <button type="button" data-cat="Photographie" class="cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer">Photographie</button>
+        </div>
+      </section>
+
+      <section class="space-y-4" aria-label="Liste des applications">
+        <div class="flex items-center justify-between">
+          <h2 id="catalog-heading" class="text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">Applications recommandées</h2>
+          <span class="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">0 résultat</span>
+        </div>
+
+        <div class="bg-zinc-50 dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-8 sm:p-14 text-center space-y-3">
+          <h3 class="text-lg font-bold text-zinc-900 dark:text-zinc-100">Aucune application publiée pour le moment</h3>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 max-w-md mx-auto leading-relaxed">
+            La boutique est prête. Les applications et jeux Android apparaîtront ici en temps réel dès leur publication.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 mt-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center overflow-hidden shrink-0 bg-[#01875F] shadow-xs w-6 h-6 rounded-md">
+            <img src="assets/logo.jpg" alt="Logo AppStore Pro" class="w-full h-full object-cover scale-[1.82]" />
+          </span>
+          <p>© 2026 AppStore Pro — Catalogue d’applications mobiles et fichiers APK vérifiés.</p>
+        </div>
+        <div class="flex flex-wrap items-center justify-center gap-5 sm:gap-6">
+          <a href="index.html" class="hover:text-zinc-900 dark:hover:text-zinc-100">Accueil</a>
+          <a href="classements.html" class="hover:text-zinc-900 dark:hover:text-zinc-100">Classements</a>
+          <a href="application.html" class="hover:text-zinc-900 dark:hover:text-zinc-100">Fiche exemple</a>
+          <a href="admin.html" class="hover:text-zinc-900 dark:hover:text-zinc-100">Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal Connexion / Création de compte -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-50 items-center justify-center bg-zinc-950/65 backdrop-blur-xs p-4">
+      <div class="w-full max-w-md bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 rounded-2xl shadow-2xl overflow-hidden">
+        <div class="flex items-center justify-between px-6 py-4 border-b border-zinc-200 dark:border-zinc-800">
+          <div class="flex items-center gap-3">
+            <span class="inline-flex items-center justify-center overflow-hidden shrink-0 bg-[#01875F] shadow-xs w-9 h-9 rounded-xl">
+              <img src="assets/logo.jpg" alt="Logo AppStore Pro" class="w-full h-full object-cover scale-[1.82]" />
+            </span>
+            <div>
+              <h2 id="auth-title" class="text-lg font-bold text-zinc-900 dark:text-zinc-50">Créer un compte</h2>
+              <p class="text-xs text-zinc-500 dark:text-zinc-400">Mot de passe ou compte Google</p>
+            </div>
+          </div>
+          <button type="button" onclick="closeAuthModal()" aria-label="Fermer" class="p-2 rounded-lg text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 cursor-pointer">✕</button>
+        </div>
+        <div class="p-6 space-y-4">
+          <form onsubmit="event.preventDefault(); closeAuthModal();" class="space-y-4">
+            <div id="fullname-wrap">
+              <label for="f-name" class="block text-xs font-semibold mb-1">Nom complet</label>
+              <input id="f-name" type="text" placeholder="Ex. Marie Dupont" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm" />
+            </div>
+            <div>
+              <label for="f-email" class="block text-xs font-semibold mb-1">Adresse e-mail</label>
+              <input id="f-email" type="email" required placeholder="vous@exemple.com" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm" />
+            </div>
+            <div>
+              <label for="f-pass" class="block text-xs font-semibold mb-1">Mot de passe</label>
+              <input id="f-pass" type="password" required minlength="6" placeholder="Minimum 6 caractères" class="w-full px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm" />
+            </div>
+            <button type="submit" id="auth-submit" class="w-full py-2.5 px-4 rounded-xl bg-[#01875F] hover:bg-[#016d4c] text-white text-sm font-semibold cursor-pointer">
+              Créer mon compte
+            </button>
+          </form>
+          <div class="relative flex items-center justify-center">
+            <span class="border-t border-zinc-200 dark:border-zinc-800 w-full"></span>
+            <span class="px-3 text-[11px] uppercase tracking-wider text-zinc-400 bg-white dark:bg-zinc-900 shrink-0">ou</span>
+            <span class="border-t border-zinc-200 dark:border-zinc-800 w-full"></span>
+          </div>
+          <button
+            type="button"
+            onclick="window.location.href='/'"
+            class="w-full py-2.5 px-4 rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 hover:bg-zinc-50 dark:hover:bg-zinc-800 text-xs font-semibold text-zinc-800 dark:text-zinc-100 cursor-pointer"
+          >
+            Continuer avec Google (application en direct)
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      const themeSvg = document.getElementById('theme-svg');
+      function applyTheme(t) {
+        const isDark = t === 'dark';
+        root.classList.toggle('dark', isDark);
+        themeIcon.textContent = isDark ? 'Mode blanc' : 'Mode sombre';
+        themeSvg.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'
+          : '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />';
+        localStorage.setItem('appstore_pro_theme', t);
+      }
+      applyTheme(localStorage.getItem('appstore_pro_theme') === 'dark' ? 'dark' : 'light');
+      toggleBtn.addEventListener('click', () => {
+        applyTheme(root.classList.contains('dark') ? 'light' : 'dark');
+      });
+
+      const catTabs = document.querySelectorAll('.cat-tab');
+      const heading = document.getElementById('catalog-heading');
+      function selectCategory(cat) {
+        catTabs.forEach((btn) => {
+          const active = btn.getAttribute('data-cat') === cat;
+          btn.className = active
+            ? 'cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-[#01875F]/15 text-[#01875F] dark:text-emerald-300 border border-[#01875F]/30 whitespace-nowrap cursor-pointer'
+            : 'cat-tab px-4 py-2 rounded-lg text-xs font-semibold bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 text-zinc-600 dark:text-zinc-300 whitespace-nowrap cursor-pointer';
+        });
+        heading.textContent = cat === 'all' ? 'Applications recommandées' : cat;
+      }
+      catTabs.forEach((btn) => {
+        btn.addEventListener('click', () => selectCategory(btn.getAttribute('data-cat')));
+      });
+      const urlVue = new URLSearchParams(window.location.search).get('vue');
+      if (urlVue === 'jeux') selectCategory('Jeux');
+      if (urlVue === 'applications') heading.textContent = 'Applications';
+
+      function openAuthModal(mode) {
+        const modal = document.getElementById('auth-modal');
+        const title = document.getElementById('auth-title');
+        const nameWrap = document.getElementById('fullname-wrap');
+        const submit = document.getElementById('auth-submit');
+        title.textContent = mode === 'register' ? 'Créer un compte' : 'Se connecter';
+        submit.textContent = mode === 'register' ? 'Créer mon compte' : 'Se connecter';
+        nameWrap.style.display = mode === 'register' ? 'block' : 'none';
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+      function closeAuthModal() {
+        const modal = document.getElementById('auth-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    </script>
+  </body>
+</html>
